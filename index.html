@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Nexon Imóveis · Agenda</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+:root{--navy:#0b1f3a;--navy2:#16355f;--blue:#2f7fe0;--bg:#f3f5f9;--card:#fff;--line:#e2e7ef;--txt:#1b2533;--mut:#6b7889;--red:#d64545;--ok:#1f8a4c;--okbg:#e6f4ec;--warn:#b4540f;--warnbg:#fdf0e3}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:14px}
+header{background:var(--navy);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{height:44px;width:auto;display:block}
+.logo b{display:block;letter-spacing:.12em;font-size:15px}
+.logo small{display:block;opacity:.75;font-size:12px}
+header .sp{flex:1}
+.sync{font-size:12px;opacity:.7}
+.hub{color:#fff;font-size:13px;text-decoration:none;border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:8px}
+.hub:hover{background:rgba(255,255,255,.1)}
+main{padding:22px 28px;max-width:1280px;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
+.stat b{font-size:26px;display:block;line-height:1.1}
+.stat span{font-size:12px;color:var(--mut)}
+.stat.fora b{color:var(--warn)}
+.tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:11px 16px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.tab:hover{color:var(--navy)}
+.tab.on{color:var(--navy);border-bottom-color:var(--blue)}
+.tab .n{display:inline-block;margin-left:8px;min-width:22px;padding:1px 7px;border-radius:999px;background:#e8edf5;font-size:12px;color:var(--navy2);text-align:center}
+.tab.on .n{background:var(--blue);color:#fff}
+.tab.ex{margin-left:auto;font-weight:500;font-size:13px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar .sp{flex:1}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;color:var(--txt);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #2f7fe055;border-color:var(--blue)}
+textarea{resize:vertical;min-height:64px}
+#q{width:auto;min-width:280px;flex:0 1 340px}
+.btn{border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--blue);color:#fff;white-space:nowrap}
+.btn:hover{filter:brightness(.95)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.sec{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.ok{background:var(--ok)}
+.btn.dan{background:var(--red)}
+.btn.sm{padding:6px 11px;font-size:13px}
+.aviso{background:#fff8e6;border:1px solid #f1deaa;color:#7a5b00;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:13px}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:11px 14px;border-bottom:1px solid var(--line);background:#fafbfd;white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr.exr td{opacity:.7}
+.code{font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace;background:#eef1f6;padding:2px 8px;border-radius:6px;font-size:13px}
+.obs{color:var(--mut);font-size:13px;margin-top:3px;word-break:break-word}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.tag.fora{background:var(--warnbg);color:var(--warn)}
+.tag.dev{background:var(--okbg);color:var(--ok)}
+.tipo{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:6px;text-transform:uppercase;letter-spacing:.03em}
+.tipo.visita{background:#e5f0fa;color:#1f6aa8}
+.tipo.obra{background:#efe9fb;color:#6a3fb5}
+.when{font-size:13px;white-space:nowrap}
+.when small{color:var(--mut)}
+.acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.ib{border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:34px;display:grid;place-items:center;cursor:pointer;color:var(--mut)}
+.ib:hover{color:var(--red);border-color:var(--red)}
+.empty{padding:44px 20px;text-align:center;color:var(--mut)}
+.cfg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;max-width:640px;margin:40px auto}
+.cfg h2{margin-top:0}.cfg input{margin:10px 0}
+.mut{color:var(--mut)}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(11,31,58,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.ov.hidden{display:none}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:480px;padding:22px;max-height:92vh;overflow:auto}
+.modal h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.modal label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12px 0 5px}
+.modal .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;margin:0;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center;cursor:pointer;font-weight:600;font-size:14px;color:var(--txt)}
+.seg input{display:none}
+.seg label:has(input:checked){border-color:var(--navy);background:var(--navy);color:#fff}
+.err{color:var(--red);font-size:13px;margin-top:10px;min-height:18px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s;z-index:20}
+.toast.on{opacity:1}
+@media(max-width:720px){
+  header{padding:12px}main{padding:12px}
+  .stats{gap:8px}.stat{padding:10px 12px}.stat b{font-size:22px}
+  #q{min-width:0;flex:1 1 100%}
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{border-bottom:1px solid var(--line);padding:10px 4px}
+  td{border:0;padding:4px 12px}
+  .acts{justify-content:flex-start;padding-top:8px}
+  .modal .row{grid-template-columns:1fr}
+}
+</style>
+<style id="tema-nexon">@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+/* ===== Tema Nexon v2 (estilo limpo, inspirado em Trello/Notion/Linear) ===== */
+:root{--bg:#f5f6f8;--line:#e4e7ec;--txt:#172033;--mut:#667085;--card:#fff;--blue:#2f6fde;
+  --sh1:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+  --sh2:0 4px 12px rgba(16,24,40,.08),0 2px 4px rgba(16,24,40,.05);
+  --sh3:0 24px 48px -12px rgba(16,24,40,.25)}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+header{background:linear-gradient(180deg,#0d2445,#0b1f3a);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 2px 10px rgba(11,31,58,.18)}
+.hub{border-radius:999px;border-color:rgba(255,255,255,.22);transition:background .15s}
+.sync{font-variant-numeric:tabular-nums}
+/* botões */
+.btn{border-radius:9px;font-weight:600;box-shadow:var(--sh1);transition:transform .08s,filter .15s,box-shadow .15s}
+.btn:hover{filter:brightness(1.06);box-shadow:var(--sh2)}
+.btn:active{transform:translateY(1px)}
+.btn.sec{background:#fff;border:1px solid var(--line);color:#1e2a3d}
+.btn.sec:hover{background:#f9fafb;filter:none}
+/* campos */
+input,select,textarea{border:1px solid #d6dbe3;border-radius:9px;background:#fff;transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover,textarea:hover{border-color:#bfc6d1}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,111,222,.14)}
+#q{border-radius:999px;padding-left:16px}
+/* números do topo e abas */
+.stat{border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh1);transition:box-shadow .15s,transform .15s}
+.stat:hover{box-shadow:var(--sh2)}
+.stat b{letter-spacing:-.02em}
+.tab{transition:color .15s,border-color .15s}
+.tab:hover{color:var(--txt)}
+.chip{transition:opacity .15s,transform .1s}
+.chip{opacity:.55;border:0;padding:5px 13px}
+.chip:hover{opacity:.85}
+.chip.on{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px #0b1f3a}
+.chip.todos{border:1px solid var(--line)}
+.chip.todos.on{box-shadow:none}
+.fsel{border-radius:999px;border-color:var(--line);box-shadow:var(--sh1)}
+/* tabelas */
+.tbl{border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh1)}
+th{background:#f9fafb;color:#667085;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line)}
+td{border-bottom:1px solid #eef0f3}
+tbody tr{transition:background .12s}
+tbody tr:hover td{background:#fafbfc}
+.tag,.badge,.tipo,.st,.bd,.meta{border-radius:6px;letter-spacing:.01em}
+.ib{border-radius:8px;transition:background .12s}
+.empty,.vazio{color:#98a2b3}
+/* modais e painel */
+.ov{background:rgba(16,24,40,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal{border-radius:18px;box-shadow:var(--sh3);border:1px solid rgba(16,24,40,.06);animation:nxIn .16s ease-out}
+.modal h3{font-size:19px;letter-spacing:-.01em}
+.modal label{color:#475467;font-weight:600}
+.dr{box-shadow:var(--sh3)}
+.toast{border-radius:12px;box-shadow:var(--sh3);font-weight:500}
+@keyframes nxIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+/* quadro (Social Media) */
+.board{gap:16px}
+.col{background:#f0f2f5;border:1px solid #e6e8ec;border-radius:16px;padding:12px}
+.ch h2 small{background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11.5px}
+.ch h2{font-size:15px;letter-spacing:-.01em}
+.prog{height:5px;background:#dde1e8}
+.prog i{background:linear-gradient(90deg,#22a05a,#1f8a4c);transition:width .3s}
+.k{border:1px solid #e6e8ec;border-top-width:3px;padding:12px 14px;border-radius:12px;box-shadow:var(--sh1);transition:box-shadow .15s,transform .15s}
+.k:hover{box-shadow:var(--sh2);transform:translateY(-1px)}
+.k .t{font-size:14px}
+.add{color:#475467;border-radius:10px;transition:background .12s}
+.add:hover{background:#fff;color:var(--txt)}
+.mesbar{width:max-content;margin:4px auto 14px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--sh1);gap:4px}
+.mesbar b{font-size:15px;min-width:150px;letter-spacing:-.01em}
+.mesbar button{border:0;background:transparent;border-radius:999px;padding:6px 12px;color:#475467}
+.mesbar button:hover{background:#f2f4f7;color:var(--txt)}
+.mesbar .hj{background:#eef4ff;color:var(--blue)}
+/* Hub */
+.card{border-radius:18px;box-shadow:var(--sh1)}
+a.card:hover{box-shadow:0 16px 32px -12px rgba(47,111,222,.28)}
+.ic{border-radius:14px;background:linear-gradient(135deg,#16355f,#0b1f3a);box-shadow:0 6px 14px -6px rgba(11,31,58,.5)}
+.go{border-radius:999px}
+/* rolagem */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#cfd4dc;border-radius:99px;border:2px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+</style>
+<style id="mobile-nexon">@media (max-width:720px){html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}input,select,textarea{font-size:16px!important;min-height:44px}textarea{min-height:84px}input[type=checkbox],input[type=radio]{min-height:0;width:auto}button,a,.btn,.tab,.chip,.ib{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.btn,.hub,.usr,.pbtn{min-height:42px}.btn.sm{min-height:38px;padding:8px 13px;font-size:13px}.ib{width:42px!important;height:42px!important}header{padding:10px 12px!important;gap:8px 10px!important}.logo{gap:9px;min-width:0}.logo img,.logo .mk{height:34px!important}.logo b{font-size:13px!important}.logo small{font-size:11px!important}header .sp{flex:1 1 0}.sync{font-size:11px;order:9}.hub{padding:7px 12px}.tabs,.filtros{scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar,.filtros::-webkit-scrollbar{display:none}.tab{padding:12px 14px}.bar{gap:8px}.bar .sp{display:none}.bar>.btn{flex:1 1 auto}.ov{align-items:flex-end!important;padding:0!important}.ov .modal{max-width:none!important;width:100%!important;margin:0!important;border-radius:18px 18px 0 0!important;max-height:92vh;max-height:92dvh;overflow:auto;-webkit-overflow-scrolling:touch;padding:18px 16px calc(18px + env(safe-area-inset-bottom))!important;animation:nxSobe .22s ease-out}.modal .row{grid-template-columns:1fr!important}.modal .foot{flex-wrap:wrap;gap:8px}.modal .foot .btn{flex:1 1 auto}.modal .foot .sp{display:none}.toast{bottom:calc(16px + env(safe-area-inset-bottom));max-width:90vw;width:max-content;text-align:center}@keyframes nxSobe{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}}@media (max-width:720px){.tbl{background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}thead{display:none}table,tbody{display:block;width:100%}tbody tr{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 10px;padding:12px 6px;box-shadow:0 1px 2px rgba(16,24,40,.06)}tbody tr:hover td{background:transparent}td{display:block;width:100%;border:0!important;padding:4px 12px!important;white-space:normal!important}td:empty{display:none}.acts{justify-content:flex-start;padding-top:8px;gap:8px}.when{white-space:normal}.stats{gap:8px}.stat{padding:10px 12px}.stat b{font-size:22px}main{padding:12px}#q{min-width:0;flex:1 1 100%}}</style>
+<style id="agenda">
+/* ===== Agenda ===== */
+:root{--pedro:#2f6fde;--pedrobg:#eaf1fd;--vagner:#0e7490;--vagnerbg:#e3f4f8}
+main{max-width:1180px}
+.topo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.topo .sp{flex:1}
+#q{min-width:200px;flex:0 1 260px}
+.sw{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--sh1);gap:2px}
+.sw button{border:0;background:transparent;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer}
+.sw button:hover{color:var(--txt)}
+.sw button.on{background:#0b1f3a;color:#fff}
+.sw button.on.p-Pedro{background:var(--pedro)}
+.sw button.on.p-Vagner{background:var(--vagner)}
+.sem{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh1);padding:12px;margin-bottom:16px}
+.semh:last-child,.semh:has(+[style*="none"]){margin-bottom:0}
+.semh{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.semh b{flex:1;font-size:15px;letter-spacing:-.01em;padding-left:4px}
+.nav{border:1px solid var(--line);background:#fff;border-radius:999px;height:36px;min-width:36px;padding:0 10px;font:inherit;font-weight:600;color:#475467;cursor:pointer}
+.nav:hover{background:#f2f4f7}
+.nav.hj{background:#eef4ff;color:var(--blue);border-color:transparent;padding:0 14px}
+.nav.cal{position:relative;overflow:hidden;display:grid;place-items:center;padding:0}
+.nav.cal input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer;padding:0;border:0}
+.nav.cal input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dia{border:1px solid transparent;background:#f6f7f9;border-radius:12px;padding:8px 2px 9px;font:inherit;text-align:center;cursor:pointer;color:var(--txt);min-width:0}
+.dia:hover{border-color:#cfd6e1}
+.dia small{display:block;font-size:11px;font-weight:600;text-transform:uppercase;color:var(--mut)}
+.dia b{display:block;font-size:20px;line-height:1.25}
+.dia i{display:flex;justify-content:center;gap:3px;height:16px;margin-top:3px;font-style:normal}
+.dia i span{font-size:11px;font-weight:700;color:#fff;border-radius:999px;min-width:16px;height:16px;line-height:16px;padding:0 4px}
+.dia i .Pedro{background:var(--pedro)}.dia i .Vagner{background:var(--vagner)}
+.dia.hoje{border-color:var(--blue)}
+.dia.on{background:#0b1f3a;color:#fff;border-color:#0b1f3a}
+.dia.on small{color:#b9c7db}
+.dia.on i span{box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+.prox{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#16355f,#0b1f3a);color:#fff;border-radius:16px;padding:14px 18px;margin-bottom:16px;box-shadow:var(--sh2)}
+.prox .h{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.prox .i{flex:1;min-width:160px}
+.prox small{display:block;color:#b9c7db;font-size:12px;font-weight:600}
+.prox b{display:block;font-size:15px}
+.prox .btn{background:#fff;color:#0b1f3a;text-decoration:none}
+.dtit{display:flex;align-items:baseline;gap:10px;margin:4px 0 12px}
+.dtit h2{margin:0;font-size:19px;letter-spacing:-.015em}
+.dtit span{color:var(--mut);font-size:13px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.cols.um{grid-template-columns:minmax(0,720px)}
+.colh{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-weight:700;font-size:15px}
+.colh .n{color:var(--mut);font-weight:500;font-size:13px}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none}
+.av.Pedro{background:var(--pedro)}.av.Vagner{background:var(--vagner)}
+.v{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;box-shadow:var(--sh1);padding:14px 16px;margin-bottom:12px}
+.v.Pedro{--c:var(--pedro);--cb:var(--pedrobg)}.v.Vagner{--c:var(--vagner);--cb:var(--vagnerbg)}
+.v.pass{opacity:.62}
+.v.pass:hover{opacity:1}
+.vh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vh .hr{font-size:24px;font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums;margin-right:4px}
+.vh .sp{flex:1}
+.quem{font-size:12px;font-weight:700;color:var(--c);background:var(--cb);padding:3px 9px;border-radius:6px}
+.tipo{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;margin:0}
+.tipo.locacao{background:#e6f4ec;color:#17703d}
+.tipo.venda{background:#fdf0e3;color:#a34a0a}
+.cli{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-weight:600;font-size:15px}
+.cli a{font-weight:600;font-size:13px;color:#17703d;text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:4px 0}
+.cli a:hover{text-decoration:underline}
+.ims{margin-top:10px;display:grid;gap:8px}
+.im{display:flex;align-items:center;gap:10px;background:#f6f7f9;border-radius:11px;padding:10px 12px}
+.im .t{flex:1;min-width:0;font-weight:500;line-height:1.4;overflow-wrap:anywhere}
+.im .t em{font-style:normal;color:var(--mut)}
+.im .num{width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;flex:none}
+.im .bs{display:flex;gap:6px;flex:none}
+.lk{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-weight:600;font-size:13px;border-radius:9px;padding:8px 12px;white-space:nowrap}
+.lk svg{flex:none}
+.lk.ir{background:var(--blue);color:#fff}
+.lk.ver{background:#fff;color:#1e2a3d;border:1px solid var(--line)}
+.lk.rota{border:1px dashed #b7c2d3;color:var(--blue);background:#fff}
+.lk:hover{filter:brightness(.96)}
+.ob{margin-top:9px;color:#475467;font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.vf{margin-top:9px;font-size:12px;color:#7b8698}
+.ib.ed:hover{color:#0b1f3a;border-color:#0b1f3a}
+.vazio{background:#fff;border:1px dashed #d3dae5;border-radius:14px;padding:26px 16px;text-align:center;color:var(--mut)}
+.hub{display:inline-flex;align-items:center}
+/* semana */
+.gs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:start}
+.gd{background:#f0f2f5;border:1px solid #e6e8ec;border-radius:14px;padding:8px;min-height:140px}
+.gd.hoje{border-color:var(--blue)}
+.gd>button[data-dia]:not(.m){display:block;width:100%;border:0;background:none;font:inherit;font-weight:700;text-align:left;padding:4px 4px 8px;cursor:pointer;color:var(--txt)}
+.gd>button:not(.m) small{color:var(--mut);font-weight:600;text-transform:uppercase;font-size:11px;margin-right:4px}
+.m{display:block;width:100%;text-align:left;font:inherit;border:0;border-left:3px solid var(--c);background:#fff;border-radius:9px;padding:8px 9px;margin-bottom:6px;cursor:pointer;box-shadow:var(--sh1);color:var(--txt)}
+.m.Pedro{--c:var(--pedro)}.m.Vagner{--c:var(--vagner)}
+.m:hover{box-shadow:var(--sh2)}
+.m b{font-size:15px;font-variant-numeric:tabular-nums}
+.m span{display:block;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m .s{color:var(--mut);font-size:12px}
+.gv{color:#98a2b3;font-size:12.5px;padding:4px}
+/* formulário */
+.modal{max-width:560px}
+.seg label{position:relative}
+.seg input{display:block;position:absolute;opacity:0;width:1px!important;height:1px;min-height:0!important}
+.seg label:has(input:focus-visible){box-shadow:0 0 0 4px rgba(47,111,222,.2)}
+.seg label:has(input[value=Pedro]:checked){background:var(--pedro);border-color:var(--pedro)}
+.seg label:has(input[value=Vagner]:checked){background:var(--vagner);border-color:var(--vagner)}
+.modal .row{align-items:start}
+.at{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.at button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:600;color:#475467;cursor:pointer}
+.at button:hover{border-color:var(--blue);color:var(--blue)}
+.fi{border:1px solid var(--line);background:#f9fafb;border-radius:12px;padding:10px 12px 12px;margin-top:8px}
+.fi .fh{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;color:#475467;min-height:26px}
+.fi .fh button{border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;color:var(--red);cursor:pointer;padding:4px}
+.fi input+input{margin-top:7px}
+.mais{width:100%;margin-top:8px;border:1px dashed #b7c2d3;background:#fff;color:var(--blue);border-radius:12px;padding:11px;font:inherit;font-weight:600;cursor:pointer}
+.mais:hover{background:#f3f8ff}
+.conf{display:none;background:#fdf0e3;color:#8a3f08;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:13.5px;line-height:1.45}
+.conf.on{display:block}
+button:focus-visible,a:focus-visible{outline:3px solid rgba(47,111,222,.4);outline-offset:2px}
+@media(max-width:900px){.gs{grid-template-columns:1fr}.gd{min-height:0}.cols{grid-template-columns:1fr}}
+@media(max-width:720px){
+  .topo{gap:8px}.topo .sp{display:none}
+  .topo .sw{flex:1 1 auto}.topo .sw button{flex:1;padding:10px 10px}
+  #q{flex:1 1 100%;order:9}
+  .dias{gap:4px}.dia b{font-size:18px}.dia small{font-size:10px}
+  .nav{height:42px;min-width:42px}
+  .im{flex-wrap:wrap}.im .t{flex:1 1 calc(100% - 34px)}
+  .im .bs{width:100%}.im .bs .lk{flex:1;padding:12px 10px;font-size:14px}
+  .im.so{display:flex}
+  .lk.rota{width:100%;padding:12px}
+  .prox .btn{width:100%;text-align:center;display:grid;place-items:center}
+  .modal .row.dh{grid-template-columns:1fr 1fr!important}
+  #bNovo{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;border-radius:999px;padding:14px 22px;box-shadow:0 10px 24px -6px rgba(47,111,222,.6);font-size:15px}
+  main{padding-bottom:96px!important}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="data:image/png;base64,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" alt="Nexon Imóveis">
+    <div><b>NEXON IMÓVEIS</b><small>Agenda</small></div>
+  </div>
+  <div class="sp"></div>
+  <span class="sync" id="sync"></span> <a id="sair" style="color:#9fb3cf;font-size:12px;cursor:pointer;margin-left:10px;text-decoration:underline">Sair</a>
+  <a class="hub" id="hub" href="#" style="display:none">← Painel</a>
+</header>
+
+<main id="main">
+  <div class="topo">
+    <div class="sw" id="swQuem" role="group" aria-label="Corretor"></div>
+    <div class="sw" id="swVista" role="group" aria-label="Visualização"></div>
+    <input id="q" type="search" placeholder="Buscar cliente ou endereço…" aria-label="Buscar">
+    <div class="sp"></div>
+    <button class="btn" id="bNovo">+ Nova visita</button>
+  </div>
+  <div class="sem" id="semana">
+    <div class="semh">
+      <b id="mes"></b>
+      <button class="nav hj" id="bHoje">Hoje</button>
+      <span class="nav cal" title="Escolher data"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M16 2.5v3M8 2.5v3M3 9.5h18"/></svg><input type="date" id="irData" aria-label="Escolher data"></span>
+      <button class="nav" id="bAnt" aria-label="Semana anterior">‹</button>
+      <button class="nav" id="bPro" aria-label="Próxima semana">›</button>
+    </div>
+    <div class="dias" id="dias"></div>
+  </div>
+  <div id="prox"></div>
+  <div id="lista"></div>
+</main>
+
+<!-- nova / editar visita -->
+<div class="ov hidden" id="formOv">
+  <form class="modal" id="form" autocomplete="off" novalidate>
+    <h3 id="formTitulo">Nova visita</h3>
+    <label>Corretor</label>
+    <div class="seg">
+      <label><input type="radio" name="corretor" value="Pedro">Pedro</label>
+      <label><input type="radio" name="corretor" value="Vagner">Vagner</label>
+    </div>
+    <label>Tipo</label>
+    <div class="seg">
+      <label><input type="radio" name="tipo" value="locacao">Locação</label>
+      <label><input type="radio" name="tipo" value="venda">Venda</label>
+    </div>
+    <div class="row dh">
+      <div><label for="fData">Data</label><input id="fData" type="date">
+        <div class="at" id="atData"><button type="button" data-d="0">Hoje</button><button type="button" data-d="1">Amanhã</button></div></div>
+      <div><label for="fHora">Horário</label><input id="fHora" type="time"></div>
+    </div>
+    <div class="conf" id="conflito" role="status"></div>
+    <div class="row">
+      <div><label for="fCli">Cliente</label><input id="fCli" maxlength="120"></div>
+      <div><label for="fTel">WhatsApp do cliente (opcional)</label><input id="fTel" inputmode="tel" maxlength="40"></div>
+    </div>
+    <label>Imóveis da visita</label>
+    <div id="fImoveis"></div>
+    <button type="button" class="mais" id="bMais">+ Adicionar outro imóvel</button>
+    <label for="fObs">Observação (opcional)</label>
+    <textarea id="fObs" maxlength="1000" placeholder="Ex.: pegar a chave antes, cliente vai com a família…"></textarea>
+    <div class="err" id="formErr" role="alert"></div>
+    <div class="foot">
+      <button type="button" class="btn sec" data-close>Cancelar</button>
+      <button class="btn" type="submit" id="bSalvar">Salvar visita</button>
+    </div>
+  </form>
+</div>
+
+<!-- confirmação -->
+<div class="ov hidden" id="confOv">
+  <div class="modal">
+    <h3 id="confTitle"></h3>
+    <p id="confText" class="mut" style="margin:8px 0 0"></p>
+    <div class="foot">
+      <button class="btn sec" data-close>Cancelar</button>
+      <button class="btn" id="confOk">Confirmar</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ===== CONFIGURAÇÃO ===== */
+const SUPABASE_URL = "https://fkxpjuruaizooepyfnqz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Tg-PvYFh6JeiO7bGoNlnGA_ZDIipWwl"; // chave pública: a proteção está nas regras (RLS) do banco
+const EQUIPE_EMAIL = "nexonimoveis@gmail.com"; // login compartilhado da equipe; a tela pede só a senha
+// Endereço da página inicial com os botões das ferramentas (deixe "" para esconder o botão "← Painel"):
+const HUB_URL = "https://nexonimoveiscontrole.com.br/";
+/* ======================== */
+
+const $ = s => document.querySelector(s);
+let items = [];
+let ocupado = false;
+
+/* ---------- utilidades ---------- */
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+const pad = n => String(n).padStart(2, "0");
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2800); }
+
+/* ---------- acesso (senha da equipe) ---------- */
+const COOKIE_DOM = () => /(^|\.)nexonimoveiscontrole\.com\.br$/.test(location.hostname) ? "; domain=.nexonimoveiscontrole.com.br" : "";
+const lerCookieK = () => { const m = document.cookie.match(/(?:^|; )nexon_k=([^;]*)/); try { return m ? decodeURIComponent(m[1]) : ""; } catch (e) { return ""; } };
+const gravarCookieK = v => { document.cookie = "nexon_k=" + (v ? encodeURIComponent(v) : "") + "; path=/; max-age=" + (v ? 2592000 : 0) + COOKIE_DOM() + "; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : ""); };
+const getK = () => { let v = lerCookieK(); if (!v) { try { v = localStorage.getItem("nexon_k") || ""; } catch (e) {} } return v; };
+const setK = v => { gravarCookieK(v); try { v ? localStorage.setItem("nexon_k", v) : localStorage.removeItem("nexon_k"); } catch (e) {} };
+const erroAcesso = e => ["senha", "bloqueado", "sem-senha"].includes(String(e));
+let loginAberto = false;
+function mostrarLogin(msg) {
+  if (loginAberto) { if (msg) document.getElementById("lgErr").textContent = msg; return; }
+  loginAberto = true;
+  const d = document.createElement("div"); d.id = "login";
+  d.style.cssText = "position:fixed;inset:0;z-index:300;background:#0b1f3a;display:flex;align-items:center;justify-content:center;padding:16px;font-family:inherit";
+  d.innerHTML = `<form style="background:#fff;border-radius:16px;padding:28px;max-width:340px;width:100%;text-align:center">
+    <div style="font-weight:800;letter-spacing:.06em;color:#0b1f3a;font-size:18px">NEXON IMÓVEIS</div>
+    <p style="margin:6px 0 18px;color:#64748b;font-size:14px">Acesso restrito à equipe. Digite a senha.</p>
+    <input id="lgSenha" type="password" autocomplete="current-password" placeholder="Senha" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px">
+    <div id="lgErr" style="color:#d64545;font-size:13px;min-height:18px;margin:8px 0"></div>
+    <button type="submit" style="width:100%;padding:12px;border:0;border-radius:10px;background:#2f7fe0;color:#fff;font-weight:700;font-size:15px;cursor:pointer">Entrar</button></form>`;
+  document.body.appendChild(d);
+  document.getElementById("lgErr").textContent = msg || "";
+  d.querySelector("form").onsubmit = async e => {
+    e.preventDefault();
+    const v = document.getElementById("lgSenha").value; if (!v) return;
+    setK(v); document.getElementById("lgErr").textContent = "Verificando…"; await carregar();
+  };
+  setTimeout(() => document.getElementById("lgSenha").focus(), 50);
+}
+function fecharLogin() { const d = document.getElementById("login"); if (d) d.remove(); loginAberto = false; }
+function acessoNegado(e) {
+  if (e === "senha") setK("");
+  mostrarLogin(e === "senha" ? "Senha incorreta." : e === "bloqueado" ? "Muitas tentativas. Aguarde 10 minutos." : "Senha ainda não configurada no servidor.");
+}
+async function sair() { setK(""); try { await sb.auth.signOut({ scope: "local" }); } catch (e) {} location.reload(); }
+
+/* ---------- API ---------- */
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+const NX_TZ = "America/Sao_Paulo";
+const nxFmt = o => new Intl.DateTimeFormat("sv-SE", Object.assign({ timeZone: NX_TZ }, o)).format(new Date());
+const nxAgora = () => nxFmt({ year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+const nxHoje = () => nxFmt({ year: "numeric", month: "2-digit", day: "2-digit" });
+const nxId = () => (crypto.randomUUID ? crypto.randomUUID() : "id" + Date.now() + Math.random().toString(16).slice(2));
+const nxTxt = (v, max) => String(v == null ? "" : v).trim().slice(0, max);
+const nxDia = v => { const m = String(v || "").match(/^(\d{4}-\d{2}-\d{2})/); return m ? m[1] : ""; };
+
+async function nxSessao() {
+  const k = getK();
+  if (!k) { try { await sb.auth.signOut({ scope: "local" }); } catch (e) {} throw new Error("senha-vazia"); }
+  const { data } = await sb.auth.getSession();
+  if (data && data.session) return;
+  const { error } = await sb.auth.signInWithPassword({ email: EQUIPE_EMAIL, password: k });
+  if (error) throw new Error(/invalid|credential|password/i.test(error.message) ? "senha" : error.message);
+}
+function nxFalha(e) {
+  const m = String((e && e.message) || e);
+  if (m === "senha-vazia") { mostrarLogin(); return true; }
+  if (m === "senha") { acessoNegado("senha"); return true; }
+  return false;
+}
+async function nxErroCarga(e, silencioso) {
+  if (e && (e.status === 401 || /jwt|token/i.test(String(e.message)))) { try { await sb.auth.signOut({ scope: "local" }); } catch (x) {} acessoNegado("senha"); return; }
+  const s = document.getElementById("sync"); if (s) s.textContent = "Sem conexão";
+  if (!silencioso) toast("Erro ao carregar: " + ((e && e.message) || e));
+}
+let nxCanal = null;
+function nxRealtime(tabelas, pode) {
+  if (nxCanal) return;
+  let t = null;
+  const sinal = () => { clearTimeout(t); t = setTimeout(() => { if (!document.hidden && (!pode || pode())) carregar(true); }, 500); };
+  nxCanal = sb.channel("nx-" + tabelas[0]);
+  tabelas.forEach(tb => { nxCanal = nxCanal.on("postgres_changes", { event: "*", schema: "public", table: tb }, sinal); });
+  nxCanal.subscribe();
+}
+async function nxLog(tabela, fk, id, acao, detalhe) {
+  const o = { id: nxId(), acao, detalhe: detalhe || "", criado_em: nxAgora() }; o[fk] = id;
+  const { error } = await sb.from(tabela).insert(o);
+  if (error) throw error;
+}
+async function nxUpd(tabela, id, campos, colunas) {
+  const { data, error } = await sb.from(tabela).update(campos).eq("id", id).select(colunas || "id");
+  if (error) throw error;
+  if (!data || !data.length) throw new Error("Registro não encontrado");
+  return data[0];
+}
+const nxHora = () => new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+
+/* ---------- agenda: datas e dados ---------- */
+const CORRETORES = ["Pedro", "Vagner"];
+// Aviso de conflito: outra visita do mesmo corretor a menos de X minutos
+const MIN_CONFLITO = 60;
+// Cidade usada no mapa quando o endereço não diz a cidade
+const CIDADE = "Lorena - SP";
+const DSEM = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const DLONGO = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
+const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+const dt = s => { const [a, m, d] = s.split("-").map(Number); return new Date(a, m - 1, d); };
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const soma = (s, n) => { const d = dt(s); d.setDate(d.getDate() + n); return iso(d); };
+const segunda = s => soma(s, -((dt(s).getDay() + 6) % 7));
+const minutos = h => { const [a, b] = String(h).split(":").map(Number); return a * 60 + b; };
+const curto = s => { const d = dt(s); return `${DSEM[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth() + 1)}`; };
+const tipoNome = t => t === "venda" ? "Venda" : "Locação";
+const quemSou = () => { const m = document.cookie.match(/(?:^|; )nexon_eu=([^;]*)/); let v = ""; try { v = m ? decodeURIComponent(m[1]) : ""; } catch (e) {} if (!v) { try { v = localStorage.getItem("nexon_eu") || ""; } catch (e) {} } return v; };
+
+let dia = nxHoje();
+let vista = "dia";                                          // dia, semana, excluidas
+let filtro = CORRETORES.includes(quemSou()) ? quemSou() : ""; // corretor abre direto na agenda dele
+let desde = soma(nxHoje(), -90);                            // carrega 90 dias para trás; volta mais se a pessoa navegar
+let editId = null, editTipoTocado = false;
+
+const ordena = (a, b) => (a.data + a.hora).localeCompare(b.data + b.hora);
+const ims = v => Array.isArray(v.imoveis) ? v.imoveis : [];
+
+async function lerVisitas() {
+  const tudo = [], passo = 1000;
+  for (let i = 0; ; i += passo) {
+    const { data, error } = await sb.from("agenda_visitas").select("*").gte("data", desde).order("data").order("hora").order("id").range(i, i + passo - 1);
+    if (error) throw error;
+    tudo.push(...data);
+    if (data.length < passo) return tudo;
+  }
+}
+async function carregar(silencioso) {
+  try { await nxSessao(); }
+  catch (e) { if (nxFalha(e)) return; await nxErroCarga(e, silencioso); return; }
+  try {
+    items = await lerVisitas();
+    carregou = true;
+    fecharLogin(); render();
+    $("#sync").textContent = "Atualizado às " + nxHora();
+    nxRealtime(["agenda_visitas"]);
+  } catch (e) { await nxErroCarga(e, silencioso); }
+}
+let carregou = false;
+
+const url = s => { s = String(s || "").trim(); if (!s) return ""; if (!/^https?:\/\//i.test(s)) { if (/\s/.test(s) || !/^[^\/]+\.[a-z]{2,}/i.test(s)) return ""; s = "https://" + s; } try { return new URL(s).href; } catch (e) { return ""; } };
+const ehLink = s => /^https?:\/\//i.test(String(s || "").trim());
+// só completa a cidade quando o endereço não traz uma
+const comCidade = e => /(lorena|guaratinguet|aparecida|piquete|canas|cachoeira paulista|cruzeiro|potim|roseira|cunha|pindamonhangaba|taubat)|[,\-\/]\s*(sp|mg|rj)\b|\b\d{5}-?\d{3}\b/i.test(e) ? e : e + ", " + CIDADE;
+const mapa = e => ehLink(e) ? url(e) : "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(comCidade(e));
+function rota(v) {
+  const p = ims(v).map(i => i.endereco).filter(e => e && !ehLink(e)).map(comCidade);
+  if (p.length < 2) return "";
+  const fim = p.pop();
+  return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(fim) + "&waypoints=" + encodeURIComponent(p.join("|"));
+}
+const wa = t => { let d = String(t || "").replace(/\D/g, ""); if (d.length < 10) return ""; if (d.length <= 11) d = "55" + d; return "https://wa.me/" + d; };
+
+/* ---------- gravação ---------- */
+const resumo = v => `${v.corretor} · ${curto(v.data)} ${v.hora} · ${v.cliente}`;
+async function salvarVisita(id, c) {
+  await nxSessao();
+  if (id) {
+    const r = await nxUpd("agenda_visitas", id, Object.assign({ atualizado_em: nxAgora() }, c), "*");
+    await nxLog("agenda_historico", "visita_id", id, "Editou", resumo(r) + (quemSou() ? " · por " + quemSou() : ""));
+  } else {
+    const r = Object.assign({ id: nxId(), criado_por: quemSou(), excluido: "", criado_em: nxAgora(), atualizado_em: "" }, c);
+    const { error } = await sb.from("agenda_visitas").insert(r);
+    if (error) throw error;
+    await nxLog("agenda_historico", "visita_id", r.id, "Marcou", resumo(r) + (quemSou() ? " · por " + quemSou() : ""));
+  }
+}
+async function marcarExcluida(id, sim) {
+  await nxSessao();
+  const r = await nxUpd("agenda_visitas", id, { excluido: sim ? "1" : "", atualizado_em: nxAgora() }, "*");
+  await nxLog("agenda_historico", "visita_id", id, sim ? "Excluiu" : "Restaurou", resumo(r) + (quemSou() ? " · por " + quemSou() : ""));
+}
+const erroTxt = e => nxFalha(e) ? "Entre de novo com a senha e tente outra vez." : /fetch|network/i.test(String(e.message)) ? "Sem conexão. Confira a internet e tente de novo." : e.message;
+
+/* ---------- tela ---------- */
+const svg = p => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICO = {
+  ir: svg('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+  ver: svg('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
+  wa: svg('<path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/>'),
+  ed: svg('<path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/>'),
+  del: svg('<path d="M4 7h16M10 11v6m4-6v6M6 7l1 12h10l1-12M9 7V4h6v3"/>')
+};
+const ativas = () => items.filter(v => !v.excluido && (!filtro || v.corretor === filtro));
+const passou = v => { const h = nxHoje(); return v.data < h || (v.data === h && minutos(v.hora) + 60 < minutos(nxAgora().slice(11))); };
+
+function cartao(v, comData) {
+  const l = ims(v), r = rota(v), w = wa(v.telefone);
+  const casas = l.map((i, n) => {
+    const site = url(i.link), nome = ehLink(i.endereco) ? "Local no mapa" : i.endereco;
+    return `<div class="im">${l.length > 1 ? `<span class="num">${n + 1}</span>` : ""}
+      <div class="t">${nome ? esc(nome) : "<em>Endereço no link do imóvel</em>"}</div>
+      <div class="bs">${i.endereco ? `<a class="lk ir" href="${esc(mapa(i.endereco))}" target="_blank" rel="noopener">${ICO.ir}Ir</a>` : ""}${site ? `<a class="lk ver" href="${esc(site)}" target="_blank" rel="noopener">${ICO.ver}Ver imóvel</a>` : ""}</div></div>`;
+  }).join("");
+  const acoes = v.excluido ? `<button class="btn sec sm" data-rest="${esc(v.id)}">Restaurar</button>`
+    : `<button class="ib ed" data-ed="${esc(v.id)}" title="Editar" aria-label="Editar visita">${ICO.ed}</button><button class="ib" data-del="${esc(v.id)}" title="Excluir" aria-label="Excluir visita">${ICO.del}</button>`;
+  return `<article class="v ${v.corretor === "Vagner" ? "Vagner" : "Pedro"} ${passou(v) && !comData ? "pass" : ""}">
+    <div class="vh"><span class="hr">${esc(v.hora)}</span>${comData ? `<b>${curto(v.data)}</b>` : ""}<span class="tipo ${v.tipo === "venda" ? "venda" : "locacao"}">${tipoNome(v.tipo)}</span><span class="quem">${esc(v.corretor)}</span><span class="sp"></span>${acoes}</div>
+    <div class="cli">${esc(v.cliente)}${v.telefone ? (w ? `<a href="${esc(w)}" target="_blank" rel="noopener">${ICO.wa}${esc(v.telefone)}</a>` : `<span class="mut">${esc(v.telefone)}</span>`) : ""}</div>
+    <div class="ims">${casas}${r ? `<a class="lk rota" href="${esc(r)}" target="_blank" rel="noopener">${ICO.ir}Rota com todos os endereços</a>` : ""}</div>
+    ${v.obs ? `<div class="ob">${esc(v.obs)}</div>` : ""}
+    ${v.criado_por ? `<div class="vf">Marcada por ${esc(v.criado_por)}</div>` : ""}
+  </article>`;
+}
+
+function render() {
+  const q = $("#q").value.trim().toLowerCase(), hoje = nxHoje();
+  $("#swQuem").innerHTML = [["", "Todos"], ...CORRETORES.map(c => [c, c])].map(([v, l]) => `<button class="p-${v} ${filtro === v ? "on" : ""}" aria-pressed="${filtro === v}" data-q="${v}">${l}</button>`).join("");
+  $("#swVista").innerHTML = [["dia", "Dia"], ["semana", "Semana"], ["excluidas", "Excluídas"]].map(([v, l]) => `<button class="${vista === v ? "on" : ""}" aria-pressed="${vista === v}" data-v="${v}">${l}</button>`).join("");
+  const at = ativas(), ini = segunda(dia), fim = soma(ini, 6);
+  const a = dt(ini), b = dt(fim);
+  $("#mes").textContent = a.getMonth() === b.getMonth() ? `${MESES[a.getMonth()].replace(/^./, c => c.toUpperCase())} ${a.getFullYear()}` : `${MESES[a.getMonth()].slice(0, 3)}/${MESES[b.getMonth()].slice(0, 3)} ${b.getFullYear()}`;
+  $("#irData").value = dia;
+  $("#dias").innerHTML = Array.from({ length: 7 }, (_, n) => {
+    const s = soma(ini, n), d = dt(s), cont = CORRETORES.map(c => [c, at.filter(v => v.data === s && v.corretor === c).length]).filter(x => x[1]);
+    return `<button class="dia ${s === hoje ? "hoje" : ""} ${s === dia && vista === "dia" ? "on" : ""}" data-dia="${s}" aria-label="${DLONGO[d.getDay()]} ${d.getDate()}, ${cont.map(c => c[1] + " de " + c[0]).join(", ") || "sem visitas"}"><small>${DSEM[d.getDay()]}</small><b>${d.getDate()}</b><i>${cont.map(c => `<span class="${c[0]}">${c[1]}</span>`).join("")}</i></button>`;
+  }).join("");
+  $("#semana").style.display = q || vista === "excluidas" ? "none" : "";
+  $("#dias").style.display = vista === "semana" ? "none" : "";
+
+  // próxima visita (só de hoje em diante)
+  const agora = nxAgora(), px = at.filter(v => v.data + " " + v.hora >= agora).sort(ordena)[0], pe = $("#prox");
+  if (px && !q && vista === "dia") {
+    const falta = px.data === hoje ? minutos(px.hora) - minutos(agora.slice(11)) : -1;
+    const qd = px.data !== hoje ? (px.data === soma(hoje, 1) ? "Amanhã" : curto(px.data)) : falta < 60 ? (falta ? `Em ${falta} min` : "Agora") : `Hoje, em ${Math.floor(falta / 60)}h${falta % 60 ? pad(falta % 60) : ""}`;
+    const end = ims(px).find(i => i.endereco);
+    pe.innerHTML = `<div class="prox"><span class="h">${esc(px.hora)}</span><div class="i"><small>Próxima visita · ${qd}${filtro ? "" : " · " + esc(px.corretor)}</small><b>${esc(px.cliente)}${ims(px).length > 1 ? ` · ${ims(px).length} imóveis` : ""}</b></div>${px.data !== dia ? `<button class="btn" data-dia="${px.data}">Ver o dia</button>` : end ? `<a class="btn" target="_blank" rel="noopener" href="${esc(rota(px) || mapa(end.endereco))}">${ims(px).length > 1 && rota(px) ? "Abrir rota" : "Ir ao endereço"}</a>` : ""}</div>`;
+  } else pe.innerHTML = "";
+
+  const el = $("#lista");
+  if (!carregou) { el.innerHTML = `<div class="vazio">Carregando visitas…</div>`; return; }
+  if (q || vista === "excluidas") {
+    let l = vista === "excluidas" ? items.filter(v => v.excluido && (!filtro || v.corretor === filtro)) : at;
+    if (q) l = l.filter(v => [v.cliente, v.telefone, v.obs, v.corretor, tipoNome(v.tipo), ...ims(v).flatMap(i => [i.endereco, i.link])].join(" ").toLowerCase().includes(q));
+    l = l.slice().sort((x, y) => ordena(y, x));
+    el.innerHTML = `<div class="dtit"><h2>${q ? "Resultado da busca" : "Visitas excluídas"}</h2><span>${l.length} visita${l.length === 1 ? "" : "s"}</span></div><div class="cols um"><div>${l.map(v => cartao(v, true)).join("") || `<div class="vazio">${q ? "Nenhuma visita encontrada." : "Nenhuma visita excluída."}</div>`}</div></div>`;
+  } else if (vista === "semana") {
+    el.innerHTML = `<div class="gs">${Array.from({ length: 7 }, (_, n) => {
+      const s = soma(ini, n), d = dt(s), l = at.filter(v => v.data === s).sort(ordena);
+      return `<div class="gd ${s === hoje ? "hoje" : ""}"><button data-dia="${s}"><small>${DSEM[d.getDay()]}</small>${pad(d.getDate())}/${pad(d.getMonth() + 1)}</button>${l.map(v => `<button class="m ${v.corretor === "Vagner" ? "Vagner" : "Pedro"}" data-dia="${s}"><b>${esc(v.hora)}</b><span>${esc(v.cliente)}</span><span class="s">${esc(v.corretor)} · ${tipoNome(v.tipo)}${ims(v).length > 1 ? " · " + ims(v).length + " imóveis" : ""}</span></button>`).join("") || `<div class="gv">Livre</div>`}</div>`;
+    }).join("")}</div>`;
+  } else {
+    const l = at.filter(v => v.data === dia).sort(ordena), d = dt(dia);
+    const tit = dia === hoje ? "Hoje" : dia === soma(hoje, 1) ? "Amanhã" : DLONGO[d.getDay()];
+    const col = c => { const x = l.filter(v => v.corretor === c); return `<section><div class="colh"><span class="av ${c}">${c[0]}</span>${c}<span class="n">${x.length} visita${x.length === 1 ? "" : "s"}</span></div>${x.map(v => cartao(v)).join("") || `<div class="vazio">Sem visitas neste dia.</div>`}</section>`; };
+    el.innerHTML = `<div class="dtit"><h2>${tit}</h2><span>${d.getDate()} de ${MESES[d.getMonth()]}</span></div><div class="cols ${filtro ? "um" : ""}">${(filtro ? [filtro] : CORRETORES).map(col).join("")}</div>`;
+  }
+}
+
+function irPara(s) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return;
+  dia = s;
+  if (segunda(s) < desde) { desde = soma(segunda(s), -30); carregar(true); }
+  render();
+}
+
+/* ---------- modais ---------- */
+const fechar = ov => ov.classList.add("hidden");
+let mdAlvo = null;
+document.querySelectorAll(".ov").forEach(ov => {
+  ov.addEventListener("mousedown", e => { mdAlvo = e.target; });
+  // clicar fora fecha a confirmação; o formulário só fecha em Cancelar, para não perder o que foi digitado
+  ov.addEventListener("click", e => { if (e.target.closest("[data-close]") || (e.target === ov && mdAlvo === ov && ov.id !== "formOv")) fechar(ov); });
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") { const c = $("#confOv"); fechar(c.classList.contains("hidden") ? $("#formOv") : c); } });
+
+let confAcao = null;
+function confirmar(titulo, texto, ok, classe, acao) {
+  $("#confTitle").textContent = titulo; $("#confText").textContent = texto;
+  const b = $("#confOk"); b.textContent = ok; b.className = "btn " + classe; b.disabled = false;
+  confAcao = acao; $("#confOv").classList.remove("hidden"); b.focus();
+}
+$("#confOk").onclick = async () => {
+  const b = $("#confOk"); if (!confAcao || b.disabled) return; b.disabled = true;
+  try { await confAcao(); confAcao = null; fechar($("#confOv")); await carregar(true); }
+  catch (e) { toast(erroTxt(e)); b.disabled = false; }
+};
+
+function linhaImovel(i) {
+  const d = document.createElement("div"); d.className = "fi";
+  d.innerHTML = `<div class="fh"><span></span><button type="button">Remover</button></div>
+    <input class="fEnd" maxlength="300" placeholder="Endereço: rua, número, bairro" aria-label="Endereço">
+    <input class="fLink" maxlength="600" inputmode="url" placeholder="Link do imóvel no site" aria-label="Link do imóvel no site">`;
+  d.querySelector(".fEnd").value = i ? i.endereco || "" : ""; d.querySelector(".fLink").value = i ? i.link || "" : "";
+  d.querySelector("button").onclick = () => { d.remove(); numerar(); };
+  $("#fImoveis").appendChild(d); numerar(); return d;
+}
+function numerar() { const l = document.querySelectorAll(".fi"); l.forEach((d, n) => { d.querySelector(".fh span").textContent = "Imóvel " + (n + 1); d.querySelector(".fh button").style.display = l.length > 1 ? "" : "none"; }); }
+const rad = n => ($(`#form input[name=${n}]:checked`) || {}).value || "";
+const setRad = (n, v) => document.querySelectorAll(`#form input[name=${n}]`).forEach(r => { r.checked = r.value === v; });
+
+function abrirForm(v) {
+  $("#form").reset(); $("#formErr").textContent = ""; $("#fImoveis").innerHTML = "";
+  editId = v ? v.id : null; editTipoTocado = !!v;
+  $("#formTitulo").textContent = v ? "Editar visita" : "Nova visita";
+  const cor = v ? v.corretor : filtro;
+  setRad("corretor", cor); setRad("tipo", v ? v.tipo : cor === "Pedro" ? "locacao" : "");
+  $("#fData").value = v ? v.data : dia < nxHoje() ? nxHoje() : dia;
+  $("#fHora").value = v ? v.hora : ""; $("#fCli").value = v ? v.cliente || "" : ""; $("#fTel").value = v ? v.telefone || "" : ""; $("#fObs").value = v ? v.obs || "" : "";
+  (v && ims(v).length ? ims(v) : [null]).forEach(linhaImovel);
+  verConflito(); $("#formOv").classList.remove("hidden"); $("#form").scrollTop = 0;
+}
+function verConflito() {
+  const c = rad("corretor"), d = $("#fData").value, h = $("#fHora").value, el = $("#conflito");
+  const l = c && d && h ? items.filter(v => !v.excluido && v.id !== editId && v.corretor === c && v.data === d && Math.abs(minutos(v.hora) - minutos(h)) < MIN_CONFLITO).sort(ordena) : [];
+  el.classList.toggle("on", !!l.length);
+  el.textContent = l.length ? `Atenção: ${c} já tem visita às ${l.map(v => `${v.hora} (${v.cliente})`).join(" e às ")}. Dá para salvar mesmo assim.` : "";
+}
+$("#form").addEventListener("input", e => {
+  if (e.target.name === "tipo") editTipoTocado = true;
+  if (e.target.name === "corretor" && !editTipoTocado) setRad("tipo", e.target.value === "Pedro" ? "locacao" : "");
+  verConflito();
+});
+$("#atData").onclick = e => { const b = e.target.closest("[data-d]"); if (b) { $("#fData").value = soma(nxHoje(), +b.dataset.d); verConflito(); } };
+$("#bMais").onclick = () => linhaImovel(null).querySelector(".fEnd").focus();
+
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault(); if (ocupado) return;
+  const erro = (t, foco) => { $("#formErr").textContent = t; if (foco) foco.focus(); };
+  const c = { corretor: rad("corretor"), tipo: rad("tipo"), data: $("#fData").value, hora: $("#fHora").value.slice(0, 5), cliente: nxTxt($("#fCli").value, 120), telefone: nxTxt($("#fTel").value, 40), obs: nxTxt($("#fObs").value, 1000), imoveis: [] };
+  if (!c.corretor) return erro("Escolha o corretor.", $("#form input[name=corretor]"));
+  if (!c.tipo) return erro("Escolha locação ou venda.", $("#form input[name=tipo]"));
+  if (!c.data) return erro("Informe a data.", $("#fData"));
+  if (!c.hora) return erro("Informe o horário.", $("#fHora"));
+  if (!c.cliente) return erro("Informe o nome do cliente.", $("#fCli"));
+  for (const d of document.querySelectorAll(".fi")) {
+    let end = nxTxt(d.querySelector(".fEnd").value, 300), lk = d.querySelector(".fLink").value.trim();
+    if (!end && !lk) continue;
+    if (lk && !url(lk)) return erro("Esse link não parece certo. Copie de novo do site.", d.querySelector(".fLink"));
+    c.imoveis.push({ endereco: end, link: url(lk) });
+  }
+  if (!c.imoveis.length) return erro("Coloque o endereço ou o link de pelo menos um imóvel.", document.querySelector(".fEnd"));
+  ocupado = true; const b = $("#bSalvar"); b.disabled = true; b.textContent = "Salvando…"; $("#formErr").textContent = "";
+  try {
+    await salvarVisita(editId, c);
+    fechar($("#formOv")); toast(editId ? "Visita atualizada" : "Visita marcada");
+    if (filtro && filtro !== c.corretor) filtro = c.corretor;
+    $("#q").value = ""; vista = vista === "semana" ? "semana" : "dia"; dia = c.data;
+    await carregar(true);
+  } catch (x) { erro("Não salvou. " + erroTxt(x)); }
+  finally { ocupado = false; b.disabled = false; b.textContent = "Salvar visita"; }
+});
+
+/* ---------- cliques ---------- */
+$("#main").addEventListener("click", e => {
+  const g = a => { const x = e.target.closest(`[data-${a}]`); return x ? items.find(v => v.id === x.dataset[a]) : null; };
+  let v, b;
+  if ((v = g("ed"))) abrirForm(v);
+  else if ((v = g("del"))) confirmar("Excluir visita?", `${v.cliente}, ${curto(v.data)} às ${v.hora}. Ela vai para Excluídas e dá para restaurar.`, "Excluir", "dan", async () => { await marcarExcluida(v.id, true); toast("Visita excluída"); });
+  else if ((v = g("rest"))) marcarExcluida(v.id, false).then(() => { toast("Visita restaurada"); return carregar(true); }).catch(x => toast(erroTxt(x)));
+  else if ((b = e.target.closest("[data-dia]"))) { vista = "dia"; irPara(b.dataset.dia); }
+  else if ((b = e.target.closest("[data-q]"))) { filtro = b.dataset.q; render(); }
+  else if ((b = e.target.closest("[data-v]"))) { vista = b.dataset.v; $("#q").value = ""; render(); }
+});
+
+/* ---------- início ---------- */
+$("#hub").href = HUB_URL; $("#hub").style.display = "inline-flex";
+$("#q").oninput = render;
+$("#bNovo").onclick = () => abrirForm(null);
+$("#bHoje").onclick = () => irPara(nxHoje());
+$("#bAnt").onclick = () => irPara(soma(dia, -7));
+$("#bPro").onclick = () => irPara(soma(dia, 7));
+$("#irData").onchange = e => irPara(e.target.value);
+document.getElementById("sair").onclick = sair;
+render(); carregar();
+setInterval(() => { if (!document.hidden) carregar(true); }, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) carregar(true); });
+</script>
+</body>
+</html>
