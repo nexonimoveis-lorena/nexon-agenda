@@ -540,6 +540,10 @@ function entrarComo(n) {
 let dia = nxHoje();
 let vista = "dia";                                          // dia, semana, excluidas
 let filtro = CORRETORES.includes(quemSou()) ? quemSou() : ""; // corretor abre direto na agenda dele
+// Atendimento sempre volta em "Todos" ao entrar de novo, mesmo com a aba já aberta
+function voltarTodos() { if (quemSou() !== "Atendimento" || !filtro) return; filtro = ""; if (carregou) render(); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) voltarTodos(); });
+addEventListener("pageshow", voltarTodos);
 let desde = soma(nxHoje(), -90);                            // carrega 90 dias para trás; volta mais se a pessoa navegar
 let editId = null, editTipoTocado = false;
 
