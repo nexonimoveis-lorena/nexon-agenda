@@ -307,6 +307,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(47,111,222,.4);outli
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style id="painel-nexon">header{position:relative;min-height:76px;padding:14px 150px 14px 28px!important}header .logo img{height:44px!important;width:auto}header .hub{position:absolute;top:19px;right:28px;margin:0;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:104px;height:38px;min-height:38px!important;padding:0!important;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:#fff;font:600 14px/1 "Inter",system-ui,sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap}header .hub:hover{background:rgba(255,255,255,.12)}@media(max-width:720px){header{min-height:58px;padding:10px 120px 10px 12px!important}header .logo img{height:34px!important}header .hub{top:10px;right:12px}}</style>
 </head>
 <body>
 
@@ -316,7 +317,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(47,111,222,.4);outli
     <div><b>NEXON IMÓVEIS</b><small>Agenda</small></div>
   </div>
   <div class="sp"></div>
-  <span class="sync" id="sync"></span> <a id="sair" style="color:#9fb3cf;font-size:12px;cursor:pointer;margin-left:10px;text-decoration:underline">Sair</a>
+  <span class="sync" id="sync"></span> <button type="button" id="eu" style="display:none;background:none;border:0;color:#fff;font:600 13px inherit;cursor:pointer;padding:6px 4px"></button> <a id="sair" style="color:#9fb3cf;font-size:12px;cursor:pointer;margin-left:10px;text-decoration:underline">Sair</a>
   <a class="hub" id="hub" href="#" style="display:none">← Painel</a>
 </header>
 
@@ -387,6 +388,16 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(47,111,222,.4);outli
     <div class="foot">
       <button class="btn sec" data-close>Cancelar</button>
       <button class="btn" id="confOk">Confirmar</button>
+    </div>
+  </div>
+</div>
+<div class="ov hidden" id="euOv">
+  <div class="modal" style="max-width:340px;text-align:center">
+    <h3>Entrar como</h3>
+    <div style="display:grid;gap:8px;margin-top:14px">
+      <button type="button" class="btn" data-eu="Atendimento">Atendimento</button>
+      <button type="button" class="btn" data-eu="Pedro">Pedro</button>
+      <button type="button" class="btn" data-eu="Vagner">Vagner</button>
     </div>
   </div>
 </div>
@@ -516,6 +527,16 @@ const curto = s => { const d = dt(s); return `${DSEM[d.getDay()]}, ${pad(d.getDa
 const tipoNome = t => t === "venda" ? "Venda" : "Locação";
 const quemSou = () => { const m = document.cookie.match(/(?:^|; )nexon_eu=([^;]*)/); let v = ""; try { v = m ? decodeURIComponent(m[1]) : ""; } catch (e) {} if (!v) { try { v = localStorage.getItem("nexon_eu") || ""; } catch (e) {} } return v; };
 
+const USUARIOS = ["Atendimento", "Pedro", "Vagner"];
+const PARAMS = new URLSearchParams(location.search), NO_APP = PARAMS.has("app"); // aberta por dentro do app Android
+let abrirNovo = PARAMS.has("novo");
+function mostrarEu() { const b = $("#eu"), n = quemSou(); b.textContent = "👤 " + n + " ▾"; b.style.display = USUARIOS.includes(n) && !NO_APP ? "" : "none"; }
+function entrarComo(n) {
+  document.cookie = "nexon_eu=" + encodeURIComponent(n) + "; path=/; max-age=31536000" + COOKIE_DOM() + "; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+  try { localStorage.setItem("nexon_eu", n); } catch (e) {}
+  filtro = CORRETORES.includes(n) ? n : ""; $("#euOv").classList.add("hidden"); mostrarEu(); render();
+  if (abrirNovo) { abrirNovo = false; abrirForm(null); }
+}
 let dia = nxHoje();
 let vista = "dia";                                          // dia, semana, excluidas
 let filtro = CORRETORES.includes(quemSou()) ? quemSou() : ""; // corretor abre direto na agenda dele
@@ -541,6 +562,8 @@ async function carregar(silencioso) {
     items = await lerVisitas();
     carregou = true;
     fecharLogin(); render();
+    if (!USUARIOS.includes(quemSou())) $("#euOv").classList.remove("hidden");
+    else if (abrirNovo) { abrirNovo = false; abrirForm(null); }
     $("#sync").textContent = "Atualizado às " + nxHora();
     nxRealtime(["agenda_visitas"]);
   } catch (e) { await nxErroCarga(e, silencioso); }
@@ -669,7 +692,7 @@ let mdAlvo = null;
 document.querySelectorAll(".ov").forEach(ov => {
   ov.addEventListener("mousedown", e => { mdAlvo = e.target; });
   // clicar fora fecha a confirmação; o formulário só fecha em Cancelar, para não perder o que foi digitado
-  ov.addEventListener("click", e => { if (e.target.closest("[data-close]") || (e.target === ov && mdAlvo === ov && ov.id !== "formOv")) fechar(ov); });
+  ov.addEventListener("click", e => { if (e.target.closest("[data-close]") || (e.target === ov && mdAlvo === ov && ov.id !== "formOv" && (ov.id !== "euOv" || USUARIOS.includes(quemSou())))) fechar(ov); });
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") { const c = $("#confOv"); fechar(c.classList.contains("hidden") ? $("#formOv") : c); } });
 
@@ -763,7 +786,11 @@ $("#main").addEventListener("click", e => {
 });
 
 /* ---------- início ---------- */
-$("#hub").href = HUB_URL; $("#hub").style.display = "inline-flex";
+if (!NO_APP) { $("#hub").href = HUB_URL; $("#hub").style.display = "inline-flex"; }
+else $("#sair").style.display = "none";
+$("#eu").onclick = () => $("#euOv").classList.remove("hidden");
+$("#euOv").addEventListener("click", e => { const b = e.target.closest("[data-eu]"); if (b) entrarComo(b.dataset.eu); });
+mostrarEu();
 $("#q").oninput = render;
 $("#bNovo").onclick = () => abrirForm(null);
 $("#bHoje").onclick = () => irPara(nxHoje());
