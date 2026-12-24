@@ -237,6 +237,12 @@ main{max-width:1180px}
 .tagc{font-size:11px;font-weight:700;color:var(--mut);border:1px solid #cfd6e1;border-radius:999px;padding:1px 8px}
 .v .bcanc{font-size:12px;padding:6px 10px}
 .gd .m.canc{opacity:.55}
+.tipo.compromisso{background:#efe9fb;color:#5b34a8}
+.tipo.laudo{background:#e6eef7;color:#1d4e7e}
+.vh .hr.sh0{font-size:13px;font-weight:600;color:var(--mut);letter-spacing:0}
+.ttl{margin-top:8px;font-weight:600;font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap}
+.ttl+.cli{margin-top:2px;font-weight:500;font-size:14px}
+.v.canc .ttl{font-size:14px;font-weight:500;text-decoration:line-through;color:var(--mut)}
 .vh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .vh .hr{font-size:24px;font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums;margin-right:4px}
 .vh .sp{flex:1}
@@ -310,6 +316,8 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(47,111,222,.4);outli
   .lk.rota{width:100%;padding:12px}
   .prox .btn{width:100%;text-align:center;display:grid;place-items:center}
   .modal .row.dh{grid-template-columns:1fr 1fr!important}
+  #bComp{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:5;border-radius:999px;min-height:38px;font-size:13px}
+  .vazio:last-child{margin-bottom:0}main{padding-bottom:130px!important}
   #bNovo{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;border-radius:999px;padding:14px 22px;box-shadow:0 10px 24px -6px rgba(47,111,222,.6);font-size:15px}
   main{padding-bottom:96px!important}
 }
@@ -335,6 +343,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(47,111,222,.4);outli
     <div class="sw" id="swVista" role="group" aria-label="Visualização"></div>
     <input id="q" type="search" placeholder="Buscar cliente ou endereço…" aria-label="Buscar">
     <div class="sp"></div>
+    <button class="btn sec" id="bComp">+ Compromisso</button>
     <button class="btn" id="bNovo">+ Nova visita</button>
   </div>
   <div class="sem" id="semana">
@@ -355,27 +364,38 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(47,111,222,.4);outli
 <div class="ov hidden" id="formOv">
   <form class="modal" id="form" autocomplete="off" novalidate>
     <h3 id="formTitulo">Nova visita</h3>
+    <div class="seg" style="margin-top:12px" role="group" aria-label="O que marcar">
+      <label><input type="radio" name="cat" value="visita">Visita</label>
+      <label><input type="radio" name="cat" value="compromisso">Compromisso</label>
+      <label><input type="radio" name="cat" value="laudo">Laudo</label>
+    </div>
     <label>Corretor</label>
     <div class="seg">
       <label><input type="radio" name="corretor" value="Pedro">Pedro</label>
       <label><input type="radio" name="corretor" value="Vagner">Vagner</label>
     </div>
-    <label>Tipo</label>
+    <div data-so="compromisso"><label for="fTitulo">O que fazer</label><input id="fTitulo" maxlength="200" placeholder="Ex.: colocar placa, pegar chave…"></div>
+    <div data-so="laudo"><label>Vistoria (opcional)</label>
+    <div class="seg">
+      <label><input type="radio" name="laudo" value="entrada">Entrada</label>
+      <label><input type="radio" name="laudo" value="saida">Saída</label>
+    </div></div>
+    <div data-so="visita"><label>Tipo</label>
     <div class="seg">
       <label><input type="radio" name="tipo" value="locacao">Locação</label>
       <label><input type="radio" name="tipo" value="venda">Venda</label>
-    </div>
+    </div></div>
     <div class="row dh">
       <div><label for="fData">Data</label><input id="fData" type="date">
         <div class="at" id="atData"><button type="button" data-d="0">Hoje</button><button type="button" data-d="1">Amanhã</button></div></div>
-      <div><label for="fHora">Horário</label><input id="fHora" type="time"></div>
+      <div><label for="fHora" id="lHora">Horário</label><input id="fHora" type="time"></div>
     </div>
     <div class="conf" id="conflito" role="status"></div>
     <div class="row">
-      <div><label for="fCli">Cliente</label><input id="fCli" maxlength="120"></div>
-      <div><label for="fTel">WhatsApp do cliente (opcional)</label><input id="fTel" inputmode="tel" maxlength="40"></div>
+      <div><label for="fCli" id="lCli">Cliente</label><input id="fCli" maxlength="120"></div>
+      <div><label for="fTel" id="lTel">WhatsApp do cliente (opcional)</label><input id="fTel" inputmode="tel" maxlength="40"></div>
     </div>
-    <label>Imóveis da visita</label>
+    <label id="lIm">Imóveis da visita</label>
     <div id="fImoveis"></div>
     <button type="button" class="mais" id="bMais">+ Adicionar outro imóvel</button>
     <label for="fObs">Observação (opcional)</label>
@@ -532,7 +552,13 @@ const soma = (s, n) => { const d = dt(s); d.setDate(d.getDate() + n); return iso
 const segunda = s => soma(s, -((dt(s).getDay() + 6) % 7));
 const minutos = h => { const [a, b] = String(h).split(":").map(Number); return a * 60 + b; };
 const curto = s => { const d = dt(s); return `${DSEM[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth() + 1)}`; };
-const tipoNome = t => t === "venda" ? "Venda" : "Locação";
+const tipoNome = t => ({ venda: "Venda", compromisso: "Compromisso", laudo: "Laudo" }[t] || "Locação");
+const catDe = v => v.tipo === "compromisso" || v.tipo === "laudo" ? v.tipo : "visita";
+const catNome = v => ({ visita: "Visita", compromisso: "Compromisso", laudo: "Laudo" }[catDe(v)]);
+const g_ = v => catDe(v) === "visita" ? "a" : "o"; // visita excluída, laudo excluído
+const laudoNome = v => catDe(v) === "laudo" && v.laudo ? (v.laudo === "saida" ? "Saída" : "Entrada") : "";
+const oQue = v => catDe(v) === "compromisso" ? v.titulo || "Compromisso" : catDe(v) === "laudo" ? "Laudo de vistoria" + (laudoNome(v) ? " de " + laudoNome(v).toLowerCase() : "") + (v.cliente ? " · " + v.cliente : "") : v.cliente || "";
+const encerrada = v => !!(v.cancelada || v.feito);
 const quemSou = () => { const m = document.cookie.match(/(?:^|; )nexon_eu=([^;]*)/); let v = ""; try { v = m ? decodeURIComponent(m[1]) : ""; } catch (e) {} if (!v) { try { v = localStorage.getItem("nexon_eu") || ""; } catch (e) {} } return v; };
 
 const USUARIOS = ["Atendimento", "Pedro", "Vagner"];
@@ -596,14 +622,14 @@ function rota(v) {
 const wa = t => { let d = String(t || "").replace(/\D/g, ""); if (d.length < 10) return ""; if (d.length <= 11) d = "55" + d; return "https://wa.me/" + d; };
 
 /* ---------- gravação ---------- */
-const resumo = v => `${v.corretor} · ${curto(v.data)} ${v.hora} · ${v.cliente}`;
+const resumo = v => `${v.corretor} · ${curto(v.data)}${v.hora ? " " + v.hora : ""} · ${oQue(v)}`;
 async function salvarVisita(id, c) {
   await nxSessao();
   if (id) {
     const r = await nxUpd("agenda_visitas", id, Object.assign({ atualizado_em: nxAgora() }, c), "*");
     await nxLog("agenda_historico", "visita_id", id, "Editou", resumo(r) + (quemSou() ? " · por " + quemSou() : ""));
   } else {
-    const r = Object.assign({ id: nxId(), criado_por: quemSou(), excluido: "", cancelada: false, criado_em: nxAgora(), atualizado_em: "" }, c);
+    const r = Object.assign({ id: nxId(), criado_por: quemSou(), excluido: "", cancelada: false, feito: false, criado_em: nxAgora(), atualizado_em: "" }, c);
     const { error } = await sb.from("agenda_visitas").insert(r);
     if (error) throw error;
     await nxLog("agenda_historico", "visita_id", r.id, "Marcou", resumo(r) + (quemSou() ? " · por " + quemSou() : ""));
@@ -613,6 +639,11 @@ async function marcarExcluida(id, sim) {
   await nxSessao();
   const r = await nxUpd("agenda_visitas", id, { excluido: sim ? "1" : "", atualizado_em: nxAgora() }, "*");
   await nxLog("agenda_historico", "visita_id", id, sim ? "Excluiu" : "Restaurou", resumo(r) + (quemSou() ? " · por " + quemSou() : ""));
+}
+async function marcarFeito(id, sim) {
+  await nxSessao();
+  const r = await nxUpd("agenda_visitas", id, { feito: sim, atualizado_em: nxAgora() }, "*");
+  await nxLog("agenda_historico", "visita_id", id, sim ? "Concluiu" : "Reabriu", resumo(r) + (quemSou() ? " · por " + quemSou() : ""));
 }
 async function marcarCancelada(id, sim) {
   await nxSessao();
@@ -631,7 +662,8 @@ const ICO = {
   del: svg('<path d="M4 7h16M10 11v6m4-6v6M6 7l1 12h10l1-12M9 7V4h6v3"/>')
 };
 const ativas = () => items.filter(v => !v.excluido && (!filtro || v.corretor === filtro));
-const passou = v => { const h = nxHoje(); return v.data < h || (v.data === h && minutos(v.hora) + 60 < minutos(nxAgora().slice(11))); };
+const passou = v => { const h = nxHoje(); return v.data < h || (v.data === h && !!v.hora && minutos(v.hora) + 60 < minutos(nxAgora().slice(11))); };
+const contar = l => [["visita", "visita"], ["compromisso", "compromisso"], ["laudo", "laudo"]].map(([k, n]) => { const q = l.filter(v => !encerrada(v) && catDe(v) === k).length; return q ? `${q} ${n}${q > 1 ? "s" : ""}` : ""; }).filter(Boolean).join(" · ");
 
 function cartao(v, comData) {
   const l = ims(v), r = rota(v), w = wa(v.telefone);
@@ -641,14 +673,19 @@ function cartao(v, comData) {
       <div class="t">${nome ? esc(nome) : "<em>Endereço no link do imóvel</em>"}</div>
       <div class="bs">${i.endereco ? `<a class="lk ir" href="${esc(mapa(i.endereco))}" target="_blank" rel="noopener">${ICO.ir}Ir</a>` : ""}${site ? `<a class="lk ver" href="${esc(site)}" target="_blank" rel="noopener">${ICO.ver}Ver imóvel</a>` : ""}</div></div>`;
   }).join("");
+  const cat = catDe(v), canc = `<button class="btn sec sm bcanc" data-canc="${esc(v.id)}">${v.cancelada ? "Reativar" : cat === "visita" ? "Cancelar visita" : "Cancelar"}</button>`;
+  const feito = `<button class="btn sec sm bcanc" data-feito="${esc(v.id)}">${v.feito ? "Desfazer" : "Feito"}</button>`;
   const acoes = v.excluido ? `<button class="btn sec sm" data-rest="${esc(v.id)}">Restaurar</button>`
-    : `<button class="btn sec sm bcanc" data-canc="${esc(v.id)}">${v.cancelada ? "Reativar" : "Cancelar visita"}</button><button class="ib ed" data-ed="${esc(v.id)}" title="Editar" aria-label="Editar visita">${ICO.ed}</button><button class="ib" data-del="${esc(v.id)}" title="Excluir" aria-label="Excluir visita">${ICO.del}</button>`;
-  return `<article class="v ${v.corretor === "Vagner" ? "Vagner" : "Pedro"} ${v.cancelada ? "canc" : passou(v) && !comData ? "pass" : ""}">
-    <div class="vh"><span class="hr">${esc(v.hora)}</span>${comData ? `<b>${curto(v.data)}</b>` : ""}<span class="tipo ${v.tipo === "venda" ? "venda" : "locacao"}">${tipoNome(v.tipo)}</span><span class="quem">${esc(v.corretor)}</span>${v.cancelada ? `<span class="tagc">Cancelada</span>` : ""}<span class="sp"></span>${acoes}</div>
-    <div class="cli">${esc(v.cliente)}${v.telefone ? (w ? `<a href="${esc(w)}" target="_blank" rel="noopener">${ICO.wa}${esc(v.telefone)}</a>` : `<span class="mut">${esc(v.telefone)}</span>`) : ""}</div>
+    : `${cat !== "visita" && !v.cancelada ? feito : ""}${v.feito ? "" : canc}<button class="ib ed" data-ed="${esc(v.id)}" title="Editar" aria-label="Editar">${ICO.ed}</button><button class="ib" data-del="${esc(v.id)}" title="Excluir" aria-label="Excluir">${ICO.del}</button>`;
+  const fone = v.telefone ? (w ? `<a href="${esc(w)}" target="_blank" rel="noopener">${ICO.wa}${esc(v.telefone)}</a>` : `<span class="mut">${esc(v.telefone)}</span>`) : "";
+  const tag = v.cancelada ? "Cancelad" + g_(v) : v.feito ? "Feito" : "";
+  return `<article class="v ${v.corretor === "Vagner" ? "Vagner" : "Pedro"} ${encerrada(v) ? "canc" : passou(v) && !comData && cat === "visita" ? "pass" : ""}">
+    <div class="vh"><span class="hr ${v.hora ? "" : "sh0"}">${esc(v.hora || "Sem horário")}</span>${comData ? `<b>${curto(v.data)}</b>` : ""}<span class="tipo ${esc(v.tipo)}">${tipoNome(v.tipo)}${laudoNome(v) ? " · " + laudoNome(v) : ""}</span><span class="quem">${esc(v.corretor)}</span>${tag ? `<span class="tagc">${tag}</span>` : ""}<span class="sp"></span>${acoes}</div>
+    ${cat === "compromisso" ? `<div class="ttl">${esc(v.titulo)}</div>` : cat === "laudo" ? `<div class="ttl">Laudo de vistoria</div>` : ""}
+    ${v.cliente || v.telefone ? `<div class="cli">${esc(v.cliente)}${fone}</div>` : ""}
     <div class="ims">${casas}${r ? `<a class="lk rota" href="${esc(r)}" target="_blank" rel="noopener">${ICO.ir}Rota com todos os endereços</a>` : ""}</div>
     ${v.obs ? `<div class="ob">${esc(v.obs)}</div>` : ""}
-    ${v.criado_por ? `<div class="vf">Marcada por ${esc(v.criado_por)}</div>` : ""}
+    ${v.criado_por ? `<div class="vf">Marcad${g_(v)} por ${esc(v.criado_por)}</div>` : ""}
   </article>`;
 }
 
@@ -661,37 +698,37 @@ function render() {
   $("#mes").textContent = a.getMonth() === b.getMonth() ? `${MESES[a.getMonth()].replace(/^./, c => c.toUpperCase())} ${a.getFullYear()}` : `${MESES[a.getMonth()].slice(0, 3)}/${MESES[b.getMonth()].slice(0, 3)} ${b.getFullYear()}`;
   $("#irData").value = dia;
   $("#dias").innerHTML = Array.from({ length: 7 }, (_, n) => {
-    const s = soma(ini, n), d = dt(s), cont = CORRETORES.map(c => [c, at.filter(v => !v.cancelada && v.data === s && v.corretor === c).length]).filter(x => x[1]);
-    return `<button class="dia ${s === hoje ? "hoje" : ""} ${s === dia && vista === "dia" ? "on" : ""}" data-dia="${s}" aria-label="${DLONGO[d.getDay()]} ${d.getDate()}, ${cont.map(c => c[1] + " de " + c[0]).join(", ") || "sem visitas"}"><small>${DSEM[d.getDay()]}</small><b>${d.getDate()}</b><i>${cont.map(c => `<span class="${c[0]}">${c[1]}</span>`).join("")}</i></button>`;
+    const s = soma(ini, n), d = dt(s), cont = CORRETORES.map(c => [c, at.filter(v => !encerrada(v) && v.data === s && v.corretor === c).length]).filter(x => x[1]);
+    return `<button class="dia ${s === hoje ? "hoje" : ""} ${s === dia && vista === "dia" ? "on" : ""}" data-dia="${s}" aria-label="${DLONGO[d.getDay()]} ${d.getDate()}, ${cont.map(c => c[1] + " de " + c[0]).join(", ") || "nada marcado"}"><small>${DSEM[d.getDay()]}</small><b>${d.getDate()}</b><i>${cont.map(c => `<span class="${c[0]}">${c[1]}</span>`).join("")}</i></button>`;
   }).join("");
   $("#semana").style.display = q || vista === "excluidas" ? "none" : "";
   $("#dias").style.display = vista === "semana" ? "none" : "";
 
   // próxima visita (só de hoje em diante)
-  const agora = nxAgora(), px = at.filter(v => !v.cancelada && v.data + " " + v.hora >= agora).sort(ordena)[0], pe = $("#prox");
+  const agora = nxAgora(), px = at.filter(v => !encerrada(v) && v.data + " " + v.hora >= agora).sort(ordena)[0], pe = $("#prox");
   if (px && !q && vista === "dia") {
     const falta = px.data === hoje ? minutos(px.hora) - minutos(agora.slice(11)) : -1;
     const qd = px.data !== hoje ? (px.data === soma(hoje, 1) ? "Amanhã" : curto(px.data)) : falta < 60 ? (falta ? `Em ${falta} min` : "Agora") : `Hoje, em ${Math.floor(falta / 60)}h${falta % 60 ? pad(falta % 60) : ""}`;
     const end = ims(px).find(i => i.endereco);
-    pe.innerHTML = `<div class="prox"><span class="h">${esc(px.hora)}</span><div class="i"><small>Próxima visita · ${qd}${filtro ? "" : " · " + esc(px.corretor)}</small><b>${esc(px.cliente)}${ims(px).length > 1 ? ` · ${ims(px).length} imóveis` : ""}</b></div>${px.data !== dia ? `<button class="btn" data-dia="${px.data}">Ver o dia</button>` : end ? `<a class="btn" target="_blank" rel="noopener" href="${esc(rota(px) || mapa(end.endereco))}">${ims(px).length > 1 && rota(px) ? "Abrir rota" : "Ir ao endereço"}</a>` : ""}</div>`;
+    pe.innerHTML = `<div class="prox"><span class="h">${esc(px.hora)}</span><div class="i"><small>Próxim${g_(px)} ${catNome(px).toLowerCase()} · ${qd}${filtro ? "" : " · " + esc(px.corretor)}</small><b>${esc(oQue(px))}${ims(px).length > 1 ? ` · ${ims(px).length} imóveis` : ""}</b></div>${px.data !== dia ? `<button class="btn" data-dia="${px.data}">Ver o dia</button>` : end ? `<a class="btn" target="_blank" rel="noopener" href="${esc(rota(px) || mapa(end.endereco))}">${ims(px).length > 1 && rota(px) ? "Abrir rota" : "Ir ao endereço"}</a>` : ""}</div>`;
   } else pe.innerHTML = "";
 
   const el = $("#lista");
   if (!carregou) { el.innerHTML = `<div class="vazio">Carregando visitas…</div>`; return; }
   if (q || vista === "excluidas") {
     let l = vista === "excluidas" ? items.filter(v => v.excluido && (!filtro || v.corretor === filtro)) : at;
-    if (q) l = l.filter(v => [v.cliente, v.telefone, v.obs, v.corretor, tipoNome(v.tipo), ...ims(v).flatMap(i => [i.endereco, i.link])].join(" ").toLowerCase().includes(q));
+    if (q) l = l.filter(v => [v.cliente, v.titulo, laudoNome(v), v.telefone, v.obs, v.corretor, tipoNome(v.tipo), ...ims(v).flatMap(i => [i.endereco, i.link])].join(" ").toLowerCase().includes(q));
     l = l.slice().sort((x, y) => ordena(y, x));
-    el.innerHTML = `<div class="dtit"><h2>${q ? "Resultado da busca" : "Visitas excluídas"}</h2><span>${l.length} visita${l.length === 1 ? "" : "s"}</span></div><div class="cols um"><div>${l.map(v => cartao(v, true)).join("") || `<div class="vazio">${q ? "Nenhuma visita encontrada." : "Nenhuma visita excluída."}</div>`}</div></div>`;
+    el.innerHTML = `<div class="dtit"><h2>${q ? "Resultado da busca" : "Excluídos"}</h2><span>${l.length} ite${l.length === 1 ? "m" : "ns"}</span></div><div class="cols um"><div>${l.map(v => cartao(v, true)).join("") || `<div class="vazio">${q ? "Nada encontrado." : "Nada excluído."}</div>`}</div></div>`;
   } else if (vista === "semana") {
     el.innerHTML = `<div class="gs">${Array.from({ length: 7 }, (_, n) => {
       const s = soma(ini, n), d = dt(s), l = at.filter(v => v.data === s).sort(ordena);
-      return `<div class="gd ${s === hoje ? "hoje" : ""}"><button data-dia="${s}"><small>${DSEM[d.getDay()]}</small>${pad(d.getDate())}/${pad(d.getMonth() + 1)}</button>${l.map(v => `<button class="m ${v.corretor === "Vagner" ? "Vagner" : "Pedro"} ${v.cancelada ? "canc" : ""}" data-dia="${s}"><b>${esc(v.hora)}</b><span>${esc(v.cliente)}</span><span class="s">${esc(v.corretor)} · ${tipoNome(v.tipo)}${ims(v).length > 1 ? " · " + ims(v).length + " imóveis" : ""}</span></button>`).join("") || `<div class="gv">Livre</div>`}</div>`;
+      return `<div class="gd ${s === hoje ? "hoje" : ""}"><button data-dia="${s}"><small>${DSEM[d.getDay()]}</small>${pad(d.getDate())}/${pad(d.getMonth() + 1)}</button>${l.map(v => `<button class="m ${v.corretor === "Vagner" ? "Vagner" : "Pedro"} ${encerrada(v) ? "canc" : ""}" data-dia="${s}"><b>${esc(v.hora || "—")}</b><span>${esc(oQue(v))}</span><span class="s">${esc(v.corretor)} · ${tipoNome(v.tipo)}${ims(v).length > 1 ? " · " + ims(v).length + " imóveis" : ""}</span></button>`).join("") || `<div class="gv">Livre</div>`}</div>`;
     }).join("")}</div>`;
   } else {
     const l = at.filter(v => v.data === dia).sort(ordena), d = dt(dia);
     const tit = dia === hoje ? "Hoje" : dia === soma(hoje, 1) ? "Amanhã" : DLONGO[d.getDay()];
-    const col = c => { const x = l.filter(v => v.corretor === c); return `<section><div class="colh"><span class="av ${c}">${c[0]}</span>${c}<span class="n">${x.filter(v => !v.cancelada).length} visita${x.filter(v => !v.cancelada).length === 1 ? "" : "s"}</span></div>${x.map(v => cartao(v)).join("") || `<div class="vazio">Sem visitas neste dia.</div>`}</section>`; };
+    const col = c => { const x = l.filter(v => v.corretor === c); return `<section><div class="colh"><span class="av ${c}">${c[0]}</span>${c}<span class="n">${contar(x)}</span></div>${x.map(v => cartao(v)).join("") || `<div class="vazio">Nada neste dia.</div>`}</section>`; };
     el.innerHTML = `<div class="dtit"><h2>${tit}</h2><span>${d.getDate()} de ${MESES[d.getMonth()]}</span></div><div class="cols ${filtro ? "um" : ""}">${(filtro ? [filtro] : CORRETORES).map(col).join("")}</div>`;
   }
 }
@@ -734,60 +771,82 @@ function linhaImovel(i) {
   d.querySelector("button").onclick = () => { d.remove(); numerar(); };
   $("#fImoveis").appendChild(d); numerar(); return d;
 }
-function numerar() { const l = document.querySelectorAll(".fi"); l.forEach((d, n) => { d.querySelector(".fh span").textContent = "Imóvel " + (n + 1); d.querySelector(".fh button").style.display = l.length > 1 ? "" : "none"; }); }
+function numerar() { const l = document.querySelectorAll(".fi"); l.forEach((d, n) => { d.querySelector(".fh span").textContent = (rad("cat") === "visita" ? "Imóvel " : "Local ") + (n + 1); d.querySelector(".fh button").style.display = l.length > 1 ? "" : "none"; }); }
 const rad = n => ($(`#form input[name=${n}]:checked`) || {}).value || "";
 const setRad = (n, v) => document.querySelectorAll(`#form input[name=${n}]`).forEach(r => { r.checked = r.value === v; });
 
-function abrirForm(v) {
+function ajustarForm() {
+  const cat = rad("cat"), vis = cat === "visita", nome = { visita: "visita", compromisso: "compromisso", laudo: "laudo" }[cat];
+  document.querySelectorAll("#form [data-so]").forEach(d => { d.style.display = d.dataset.so === cat ? "" : "none"; });
+  $("#formTitulo").textContent = editId ? "Editar " + nome : (vis ? "Nova " : "Novo ") + nome;
+  $("#lHora").textContent = vis ? "Horário" : "Horário (opcional)";
+  $("#lCli").textContent = vis ? "Cliente" : "Contato (opcional)";
+  $("#lTel").textContent = vis ? "WhatsApp do cliente (opcional)" : "WhatsApp (opcional)";
+  $("#bMais").textContent = vis ? "+ Adicionar outro imóvel" : "+ Adicionar outro local";
+  $("#lIm").textContent = vis ? "Imóveis da visita" : "Onde (opcional)";
+  $("#fObs").placeholder = vis ? "Ex.: pegar a chave antes, cliente vai com a família…" : "";
+  $("#bSalvar").textContent = "Salvar " + nome;
+  numerar();
+}
+function abrirForm(v, cat) {
   $("#form").reset(); $("#formErr").textContent = ""; $("#fImoveis").innerHTML = "";
   editId = v ? v.id : null; editTipoTocado = !!v;
-  $("#formTitulo").textContent = v ? "Editar visita" : "Nova visita";
   const cor = v ? v.corretor : filtro;
-  setRad("corretor", cor); setRad("tipo", v ? v.tipo : cor === "Pedro" ? "locacao" : "");
+  setRad("corretor", cor); setRad("tipo", v && catDe(v) === "visita" ? v.tipo : cor === "Pedro" ? "locacao" : "");
+  setRad("cat", v ? catDe(v) : cat || "visita"); setRad("laudo", v ? v.laudo || "" : ""); $("#fTitulo").value = v ? v.titulo || "" : "";
   $("#fData").value = v ? v.data : dia < nxHoje() ? nxHoje() : dia;
   $("#fHora").value = v ? v.hora : ""; $("#fCli").value = v ? v.cliente || "" : ""; $("#fTel").value = v ? v.telefone || "" : ""; $("#fObs").value = v ? v.obs || "" : "";
   (v && ims(v).length ? ims(v) : [null]).forEach(linhaImovel);
-  verConflito(); $("#formOv").classList.remove("hidden"); $("#form").scrollTop = 0;
+  ajustarForm(); verConflito(); $("#formOv").classList.remove("hidden"); $("#form").scrollTop = 0;
 }
 function verConflito() {
   const c = rad("corretor"), d = $("#fData").value, h = $("#fHora").value, el = $("#conflito");
-  const l = c && d && h ? items.filter(v => !v.excluido && !v.cancelada && v.id !== editId && v.corretor === c && v.data === d && Math.abs(minutos(v.hora) - minutos(h)) < MIN_CONFLITO).sort(ordena) : [];
+  const l = c && d && h ? items.filter(v => !v.excluido && !encerrada(v) && v.hora && v.id !== editId && v.corretor === c && v.data === d && Math.abs(minutos(v.hora) - minutos(h)) < MIN_CONFLITO).sort(ordena) : [];
   el.classList.toggle("on", !!l.length);
-  el.textContent = l.length ? `Atenção: ${c} já tem visita às ${l.map(v => `${v.hora} (${v.cliente})`).join(" e às ")}. Dá para salvar mesmo assim.` : "";
+  el.textContent = l.length ? `Atenção: ${c} já tem horário marcado às ${l.map(v => `${v.hora} (${oQue(v)})`).join(" e às ")}. Dá para salvar mesmo assim.` : "";
 }
 $("#form").addEventListener("input", e => {
   if (e.target.name === "tipo") editTipoTocado = true;
+  if (e.target.name === "cat") ajustarForm();
   if (e.target.name === "corretor" && !editTipoTocado) setRad("tipo", e.target.value === "Pedro" ? "locacao" : "");
   verConflito();
 });
 $("#atData").onclick = e => { const b = e.target.closest("[data-d]"); if (b) { $("#fData").value = soma(nxHoje(), +b.dataset.d); verConflito(); } };
+// Entrada/Saída é opcional: tocar de novo desmarca
+let laudoAntes = "";
+$("#form").addEventListener("pointerdown", e => { if (e.target.closest("label")?.querySelector("input[name=laudo]")) laudoAntes = rad("laudo"); });
+$("#form").addEventListener("click", e => { if (e.target.name === "laudo") { if (e.target.value === laudoAntes) e.target.checked = false; laudoAntes = rad("laudo"); } });
 $("#bMais").onclick = () => linhaImovel(null).querySelector(".fEnd").focus();
 
 $("#form").addEventListener("submit", async e => {
   e.preventDefault(); if (ocupado) return;
   const erro = (t, foco) => { $("#formErr").textContent = t; if (foco) foco.focus(); };
-  const c = { corretor: rad("corretor"), tipo: rad("tipo"), data: $("#fData").value, hora: $("#fHora").value.slice(0, 5), cliente: nxTxt($("#fCli").value, 120), telefone: nxTxt($("#fTel").value, 40), obs: nxTxt($("#fObs").value, 1000), imoveis: [] };
+  const c = { corretor: rad("corretor"), tipo: rad("tipo"), data: $("#fData").value, hora: $("#fHora").value.slice(0, 5), cliente: nxTxt($("#fCli").value, 120), telefone: nxTxt($("#fTel").value, 40), obs: nxTxt($("#fObs").value, 1000), imoveis: [], titulo: "", laudo: "" };
+  const cat = rad("cat");
+  if (cat === "compromisso") { c.tipo = cat; c.titulo = nxTxt($("#fTitulo").value, 200); }
+  if (cat === "laudo") { c.tipo = cat; c.laudo = rad("laudo"); }
   if (!c.corretor) return erro("Escolha o corretor.", $("#form input[name=corretor]"));
+  if (cat === "compromisso" && !c.titulo) return erro("Escreva o que fazer.", $("#fTitulo"));
   if (!c.tipo) return erro("Escolha locação ou venda.", $("#form input[name=tipo]"));
   if (!c.data) return erro("Informe a data.", $("#fData"));
-  if (!c.hora) return erro("Informe o horário.", $("#fHora"));
-  if (!c.cliente) return erro("Informe o nome do cliente.", $("#fCli"));
+  if (cat === "visita" && !c.hora) return erro("Informe o horário.", $("#fHora"));
+  if (cat === "visita" && !c.cliente) return erro("Informe o nome do cliente.", $("#fCli"));
   for (const d of document.querySelectorAll(".fi")) {
     let end = nxTxt(d.querySelector(".fEnd").value, 300), lk = d.querySelector(".fLink").value.trim();
     if (!end && !lk) continue;
     if (lk && !url(lk)) return erro("Esse link não parece certo. Copie de novo do site.", d.querySelector(".fLink"));
     c.imoveis.push({ endereco: end, link: url(lk) });
   }
-  if (!c.imoveis.length) return erro("Coloque o endereço ou o link de pelo menos um imóvel.", document.querySelector(".fEnd"));
+  if (cat === "visita" && !c.imoveis.length) return erro("Coloque o endereço ou o link de pelo menos um imóvel.", document.querySelector(".fEnd"));
   ocupado = true; const b = $("#bSalvar"); b.disabled = true; b.textContent = "Salvando…"; $("#formErr").textContent = "";
   try {
     await salvarVisita(editId, c);
-    fechar($("#formOv")); toast(editId ? "Visita atualizada" : "Visita marcada");
+    fechar($("#formOv")); toast(`${catNome(c)} ${editId ? "atualizad" : "marcad"}${g_(c)}`);
     if (filtro && filtro !== c.corretor) filtro = c.corretor;
     $("#q").value = ""; vista = vista === "semana" ? "semana" : "dia"; dia = c.data;
     await carregar(true);
   } catch (x) { erro("Não salvou. " + erroTxt(x)); }
-  finally { ocupado = false; b.disabled = false; b.textContent = "Salvar visita"; }
+  finally { ocupado = false; b.disabled = false; ajustarForm(); }
 });
 
 /* ---------- cliques ---------- */
@@ -795,9 +854,10 @@ $("#main").addEventListener("click", e => {
   const g = a => { const x = e.target.closest(`[data-${a}]`); return x ? items.find(v => v.id === x.dataset[a]) : null; };
   let v, b;
   if ((v = g("ed"))) abrirForm(v);
-  else if ((v = g("del"))) confirmar("Excluir visita?", `${v.cliente}, ${curto(v.data)} às ${v.hora}. Ela vai para Excluídas e dá para restaurar.`, "Excluir", "dan", async () => { await marcarExcluida(v.id, true); toast("Visita excluída"); });
-  else if ((v = g("canc"))) { const sim = !v.cancelada; marcarCancelada(v.id, sim).then(() => { toast(sim ? "Visita cancelada" : "Visita reativada"); return carregar(true); }).catch(x => toast(erroTxt(x))); }
-  else if ((v = g("rest"))) marcarExcluida(v.id, false).then(() => { toast("Visita restaurada"); return carregar(true); }).catch(x => toast(erroTxt(x)));
+  else if ((v = g("del"))) confirmar(`Excluir ${catNome(v).toLowerCase()}?`, `${oQue(v)}, ${curto(v.data)}${v.hora ? " às " + v.hora : ""}. Vai para Excluídas e dá para restaurar.`, "Excluir", "dan", async () => { await marcarExcluida(v.id, true); toast(`${catNome(v)} excluíd${g_(v)}`); });
+  else if ((v = g("canc"))) { const sim = !v.cancelada; marcarCancelada(v.id, sim).then(() => { toast(`${catNome(v)} ${sim ? "cancelad" : "reativad"}${g_(v)}`); return carregar(true); }).catch(x => toast(erroTxt(x))); }
+  else if ((v = g("feito"))) { const sim = !v.feito; marcarFeito(v.id, sim).then(() => { toast(sim ? "Marcado como feito" : "Reaberto"); return carregar(true); }).catch(x => toast(erroTxt(x))); }
+  else if ((v = g("rest"))) marcarExcluida(v.id, false).then(() => { toast("Restaurado"); return carregar(true); }).catch(x => toast(erroTxt(x)));
   else if ((b = e.target.closest("[data-dia]"))) { vista = "dia"; irPara(b.dataset.dia); }
   else if ((b = e.target.closest("[data-q]"))) { filtro = b.dataset.q; render(); }
   else if ((b = e.target.closest("[data-v]"))) { vista = b.dataset.v; $("#q").value = ""; render(); }
@@ -811,6 +871,7 @@ $("#euOv").addEventListener("click", e => { const b = e.target.closest("[data-eu
 mostrarEu();
 $("#q").oninput = render;
 $("#bNovo").onclick = () => abrirForm(null);
+$("#bComp").onclick = () => abrirForm(null, "compromisso");
 $("#bHoje").onclick = () => irPara(nxHoje());
 $("#bAnt").onclick = () => irPara(soma(dia, -7));
 $("#bPro").onclick = () => irPara(soma(dia, 7));
